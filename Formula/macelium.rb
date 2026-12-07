@@ -1,7 +1,7 @@
 class Macelium < Formula
   desc "Set up a Mac from a state repo and keep it there"
   homepage "https://github.com/dbaggott/macelium"
-  version "0.54.0"
+  version "0.55.0"
   license "MIT"
 
   depends_on :macos
@@ -11,12 +11,12 @@ class Macelium < Formula
   depends_on "mise"
 
   on_arm do
-    url "https://github.com/dbaggott/macelium/releases/download/v0.54.0/macelium_darwin_arm64.tar.gz"
-    sha256 "ea7c69a444fa1327db43863df6643f1ddfb242e4b87434c4eda7f4fc575018de"
+    url "https://github.com/dbaggott/macelium/releases/download/v0.55.0/macelium_darwin_arm64.tar.gz"
+    sha256 "72b73a0340c82efedc9ffecd0210aeb407668cafbec36561b0c55e478d16b15d"
   end
   on_intel do
-    url "https://github.com/dbaggott/macelium/releases/download/v0.54.0/macelium_darwin_amd64.tar.gz"
-    sha256 "5c6f52ac270d0184fb11549545f5b9cbd302482839a456d3e601f6a2864a2a78"
+    url "https://github.com/dbaggott/macelium/releases/download/v0.55.0/macelium_darwin_amd64.tar.gz"
+    sha256 "199660ff1f61617618c2595363460e5cf0925e8cd51c686b3753eaf4831f8bce"
   end
 
   def install
@@ -35,6 +35,6 @@ class Macelium < Formula
   end
 
   test do
-    assert_match "macelium 0.54.0", shell_output("#{bin}/macelium --version")
+    assert_match "macelium 0.55.0", shell_output("#{bin}/macelium --version")
   end
 end
