@@ -1,7 +1,7 @@
 class Macelium < Formula
   desc "Set up a Mac from a state repo and keep it there"
   homepage "https://github.com/dbaggott/macelium"
-  version "0.59.0"
+  version "0.60.0"
   license "MIT"
 
   depends_on :macos
@@ -11,12 +11,12 @@ class Macelium < Formula
   depends_on "mise"
 
   on_arm do
-    url "https://github.com/dbaggott/macelium/releases/download/v0.59.0/macelium_darwin_arm64.tar.gz"
-    sha256 "40ea97e42434343135c1cd6b22e5f38f2e482da368c9d9850461c6e5ce1000f7"
+    url "https://github.com/dbaggott/macelium/releases/download/v0.60.0/macelium_darwin_arm64.tar.gz"
+    sha256 "eb6f15e0e41af47fec52d9c6b4296d7a8b6483416fcc309580656a1e224f9cfa"
   end
   on_intel do
-    url "https://github.com/dbaggott/macelium/releases/download/v0.59.0/macelium_darwin_amd64.tar.gz"
-    sha256 "4f57518ddac859ddf21cbd3f5b3eb9ef5d0f85b765a405cb49b9cc9f489a4cda"
+    url "https://github.com/dbaggott/macelium/releases/download/v0.60.0/macelium_darwin_amd64.tar.gz"
+    sha256 "1f6ba543c9586a06734b340c5a9e1ac0b2ca6c557804d11d4e897d689b781bd6"
   end
 
   def install
@@ -26,7 +26,7 @@ class Macelium < Formula
   end
 
   service do
-    run [opt_bin/"macelium", "plan", "--notify"]
+    run [opt_bin/"macelium", "diff", "--notify"]
     run_type :cron
     cron "@hourly"
     run_at_load false
@@ -36,6 +36,6 @@ class Macelium < Formula
   end
 
   test do
-    assert_match "macelium 0.59.0", shell_output("#{bin}/macelium --version")
+    assert_match "macelium 0.60.0", shell_output("#{bin}/macelium --version")
   end
 end
