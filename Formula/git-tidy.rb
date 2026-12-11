@@ -1,8 +1,8 @@
 class GitTidy < Formula
   desc "Clean up git worktrees, stale branches, and pack objects"
   homepage "https://github.com/dbaggott/git-tidy"
-  url "https://github.com/dbaggott/git-tidy/archive/refs/tags/v2.4.3.tar.gz"
-  sha256 "bc4ebae08f8dd1d35739b70f2072d20ada667eeaa541de7c06ce4fa93aba6701"
+  url "https://github.com/dbaggott/git-tidy/archive/refs/tags/v2.4.4.tar.gz"
+  sha256 "9fd16fa3079ec7c5fec7d4a2cc1739fbb78a7553fe25dbd71aab05c305bb10dc"
   license "MIT"
 
   def install
@@ -13,6 +13,6 @@ class GitTidy < Formula
   end
 
   test do
-    assert_match "git-tidy 2.4.3", shell_output("#{bin}/git-tidy --version")
+    assert_match "git-tidy 2.4.4", shell_output("#{bin}/git-tidy --version")
   end
 end
