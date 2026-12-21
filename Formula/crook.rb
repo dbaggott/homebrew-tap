@@ -5,22 +5,22 @@
 class Crook < Formula
   desc "Operator inbox for coding agents running under Herdr"
   homepage "https://github.com/dbaggott/crook"
-  version "3.6.0"
+  version "3.7.0"
 
   depends_on "terminal-notifier" if OS.mac?
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dbaggott/crook/releases/download/v3.6.0/crook_darwin_amd64.tar.gz"
-      sha256 "58730833b358298a837cb1ebd5e9a2bc8189e39ea66085b5e67dbe41831a1ea3"
+      url "https://github.com/dbaggott/crook/releases/download/v3.7.0/crook_darwin_amd64.tar.gz"
+      sha256 "d47007abf6da86cb34667a5fbc88e45c960ecb463897ff15dd5677cd92178dac"
 
       define_method(:install) do
         bin.install "crook"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dbaggott/crook/releases/download/v3.6.0/crook_darwin_arm64.tar.gz"
-      sha256 "154d86679908ef72ce1bacb5837dda283743fd1db179da4a644b8643557e905c"
+      url "https://github.com/dbaggott/crook/releases/download/v3.7.0/crook_darwin_arm64.tar.gz"
+      sha256 "ff50386949a1859e40caa6e78dd509482e2619333f563cd99f3a42e7cbed924b"
 
       define_method(:install) do
         bin.install "crook"
@@ -30,15 +30,15 @@ class Crook < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/crook/releases/download/v3.6.0/crook_linux_amd64.tar.gz"
-      sha256 "14607bd87dfa4fc0d0faa27fc7a6ef26f51f8e0c0d3a745b6d0cc57325c3eab9"
+      url "https://github.com/dbaggott/crook/releases/download/v3.7.0/crook_linux_amd64.tar.gz"
+      sha256 "c81751eb43911d67408ff875aa2f6d6167d1942679d5ff165d4c0361874dda62"
       define_method(:install) do
         bin.install "crook"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/crook/releases/download/v3.6.0/crook_linux_arm64.tar.gz"
-      sha256 "f0bc0fba52e93cf9b18f817fd4af59f3c2f6458085791e7dc0a29d6ea3c5e35b"
+      url "https://github.com/dbaggott/crook/releases/download/v3.7.0/crook_linux_arm64.tar.gz"
+      sha256 "da20739d96e1985e2ac1a7be7f44e599ac9dd5ac94d494d32c0d51da50efcc98"
       define_method(:install) do
         bin.install "crook"
       end
@@ -47,9 +47,16 @@ class Crook < Formula
 
   def caveats
     <<~EOS
-      Run crook setup to install the Herdr mod, where Herdr's app is, and
-      again after each upgrade, so that the mod and the server match the new
-      crook. crook setup --serve also sets up the server the phone app reaches.
+      To finish installing, run:
+
+        crook setup
+
+      It adds crook to Herdr's app, if that is installed here, and asks
+      whether to install hooks in your coding agents and whether to set up
+      access from your phone. crook status shows what is set up.
+
+      Run crook setup again after each brew upgrade. Or upgrade with
+      crook self-upgrade, which runs it for you.
     EOS
   end
 
