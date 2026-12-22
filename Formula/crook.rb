@@ -5,22 +5,22 @@
 class Crook < Formula
   desc "Operator inbox for coding agents running under Herdr"
   homepage "https://github.com/dbaggott/crook"
-  version "3.9.0"
+  version "3.10.0"
 
   depends_on "terminal-notifier" if OS.mac?
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dbaggott/crook/releases/download/v3.9.0/crook_darwin_amd64.tar.gz"
-      sha256 "7ee23aa70a60d54ac7f24671488e3305a7a361594d612bfb4c7286418164c724"
+      url "https://github.com/dbaggott/crook/releases/download/v3.10.0/crook_darwin_amd64.tar.gz"
+      sha256 "b4248512b5e4f849a8727911c3ddae8f393867a8cb794038afd87e2f45b3ed20"
 
       define_method(:install) do
         bin.install "crook"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dbaggott/crook/releases/download/v3.9.0/crook_darwin_arm64.tar.gz"
-      sha256 "f9a3bdc1b32c0b1d23935691c71f1efe8f05375d56c68eed9c92160a02d29ae7"
+      url "https://github.com/dbaggott/crook/releases/download/v3.10.0/crook_darwin_arm64.tar.gz"
+      sha256 "d630ebe4d0cf8e316693e01638831f1bebb407016edfceaf464a6f438bd6bc5d"
 
       define_method(:install) do
         bin.install "crook"
@@ -30,15 +30,15 @@ class Crook < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/crook/releases/download/v3.9.0/crook_linux_amd64.tar.gz"
-      sha256 "c536ff358e137b81c419dd8a7b5bd5e93b209eee1bd51ac833f9b456b15b10e9"
+      url "https://github.com/dbaggott/crook/releases/download/v3.10.0/crook_linux_amd64.tar.gz"
+      sha256 "2381f983b08fe6f63b5cd50523b19f0e33af6ab53c7f37c24e741952c70a1375"
       define_method(:install) do
         bin.install "crook"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/crook/releases/download/v3.9.0/crook_linux_arm64.tar.gz"
-      sha256 "be6d4d1a85a08d25e616b1bc35a09e6bdc9100e05b16f720e26954ad75125a3d"
+      url "https://github.com/dbaggott/crook/releases/download/v3.10.0/crook_linux_arm64.tar.gz"
+      sha256 "d2a50c60c19a1ddce9f1ac435d850b2799a305aa9e9f187591968a8fe2ba4b63"
       define_method(:install) do
         bin.install "crook"
       end
