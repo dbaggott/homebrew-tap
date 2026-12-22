@@ -5,13 +5,13 @@
 class AwsUse < Formula
   desc "Switch AWS SSO accounts/roles fast across multiple SSO sessions"
   homepage "https://github.com/dbaggott/aws-use"
-  version "1.2.1"
+  version "1.2.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.1/aws-use_darwin_amd64.tar.gz"
-      sha256 "a4cd7cdb77a05e26d568436793545f3682e94d49fd440aa432b2427b15c650bd"
+      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.2/aws-use_darwin_amd64.tar.gz"
+      sha256 "3c284d895e0e9823caeb8ec5eda9c499b9cf0058a304ba9637c5cbe41d61e9ba"
 
       define_method(:install) do
         bin.install "aws-use"
@@ -19,8 +19,8 @@ class AwsUse < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.1/aws-use_darwin_arm64.tar.gz"
-      sha256 "3a5cbeef7973ba150e1b340fe1fcd19b0749bd7321293dfd79e9058101e5b2ff"
+      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.2/aws-use_darwin_arm64.tar.gz"
+      sha256 "df24045e719381bfdb85e1c17d8162631e2c5e57a50813e2f8dd6af080efce5e"
 
       define_method(:install) do
         bin.install "aws-use"
@@ -31,16 +31,16 @@ class AwsUse < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.1/aws-use_linux_amd64.tar.gz"
-      sha256 "1b53a8897cceb74340b0c7fced9e766f84decc018c94e39d7d9f0a942afc4526"
+      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.2/aws-use_linux_amd64.tar.gz"
+      sha256 "83e6e67b429b73b370168ddfa0394a34698b3bfa0e0f69fea6befb6823274adb"
       define_method(:install) do
         bin.install "aws-use"
         generate_completions_from_executable(bin/"aws-use", "completion")
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.1/aws-use_linux_arm64.tar.gz"
-      sha256 "c819163d170a7e8535f6d8209e6a90443cef3ff863b08d23bd876e3a495fc425"
+      url "https://github.com/dbaggott/aws-use/releases/download/v1.2.2/aws-use_linux_arm64.tar.gz"
+      sha256 "c36c2806e81153f7fb4a0644b5fbfe0c162d7ea0b6d09b6d126c1d251b1f3220"
       define_method(:install) do
         bin.install "aws-use"
         generate_completions_from_executable(bin/"aws-use", "completion")
