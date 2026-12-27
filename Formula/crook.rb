@@ -5,22 +5,22 @@
 class Crook < Formula
   desc "One place to make the decisions your coding agents need from you"
   homepage "https://github.com/dbaggott/crook"
-  version "7.25.0"
+  version "7.26.0"
 
   depends_on "terminal-notifier" if OS.mac?
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dbaggott/crook/releases/download/v7.25.0/crook_darwin_amd64.tar.gz"
-      sha256 "cb99be008e48eca3624e887bebcc844fbe76d5ed7c9e8aac0a48e75c90a786d8"
+      url "https://github.com/dbaggott/crook/releases/download/v7.26.0/crook_darwin_amd64.tar.gz"
+      sha256 "0e2a4b22d48e3af54ff10218a3f17b9da61fd4847764f0797769338b600c87f7"
 
       define_method(:install) do
         bin.install "crook"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dbaggott/crook/releases/download/v7.25.0/crook_darwin_arm64.tar.gz"
-      sha256 "2aab04d9fa44f9e54f32e75fd768759bc3ee4246345cb1711dd3f60175aec64d"
+      url "https://github.com/dbaggott/crook/releases/download/v7.26.0/crook_darwin_arm64.tar.gz"
+      sha256 "740cb8de871e17b127d17eb0dd0548bf6294aa3a1b4990b313198630e7234fa7"
 
       define_method(:install) do
         bin.install "crook"
@@ -30,15 +30,15 @@ class Crook < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/crook/releases/download/v7.25.0/crook_linux_amd64.tar.gz"
-      sha256 "932a1846516f538a333d188731608e2b1f2cb0e615bf3565bc8761cb25f4bb3a"
+      url "https://github.com/dbaggott/crook/releases/download/v7.26.0/crook_linux_amd64.tar.gz"
+      sha256 "63c730d1a70973a537efc01131c60ca812412906a492561056ade54f9c252200"
       define_method(:install) do
         bin.install "crook"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dbaggott/crook/releases/download/v7.25.0/crook_linux_arm64.tar.gz"
-      sha256 "c3385bb3de343c48e22832b382b9ea7bd2adfb432bc916a27a01e62034b18fae"
+      url "https://github.com/dbaggott/crook/releases/download/v7.26.0/crook_linux_arm64.tar.gz"
+      sha256 "b2963153265bc337bdc699f6781b0ebba26ae9e17ab47f7f615a60d6e8e13aaa"
       define_method(:install) do
         bin.install "crook"
       end
